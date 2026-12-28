@@ -18,8 +18,9 @@ function useRedirectAction(endpoint: string) {
     try {
       const res = await fetch(endpoint, { method: "POST", headers: { "content-type": "application/json" } });
       const info = (await res.json().catch(() => null)) as { url?: string; error?: string } | null;
-      if (res.ok && info?.url) {
-        window.location.href = info.url;
+      // Only follow https links our own billing API returns (Stripe Checkout / Portal).
+      if (res.ok && info?.url && info.url.startsWith("https://")) {
+        window.location.assign(info.url);
         return;
       }
       setNote(info?.error ?? "This is not available yet. Please try again later.");
