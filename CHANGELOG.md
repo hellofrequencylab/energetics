@@ -4,6 +4,15 @@ The technical record of notable changes, newest first. User-facing highlights
 also appear in the in-app Help Center ("what's new"), sourced from
 `src/lib/help/content.ts`. Dates are ISO (UTC).
 
+## 2026-12-28
+
+### Security
+- Next.js and eslint-config-next 16.2.9 to 16.5.3 (sharp 0.35.6 comes with it),
+  zod ^4.5.0, @supabase/ssr ^0.12.3, and an npm override holding vite at 8.1.7 or
+  later, for the advisories an Aikido scan reported.
+- The billing buttons only follow an `https://` link from the billing API, so a bad
+  response can never send the browser to a script URL.
+
 ## 2026-06-25
 
 ### Changed
